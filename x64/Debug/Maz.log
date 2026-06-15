@@ -1,0 +1,3 @@
+﻿  Maz.cpp
+C:\Users\M.D.S\Desktop\New folder\Maz\Maz\Maz.cpp(18,12): warning C4244: 'argument': conversion from 'time_t' to 'unsigned int', possible loss of data
+  Maz.vcxproj -> C:\Users\M.D.S\Desktop\New folder\Maz\x64\Debug\Maz.exe
