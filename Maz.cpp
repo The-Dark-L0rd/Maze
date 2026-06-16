@@ -57,9 +57,16 @@ int main()
 			char c = _getch();
 			if (c == 'd' || c == 'D')
 			{ 
-				if (board[o][++oo] == 1)
+				oo++;
+				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
+					print();
+				}
+				else if (board[o][oo] == 2)
+				{
+					board[o][--oo] = 1;
+					oo++;
 					print();
 				}
 				else
@@ -67,9 +74,16 @@ int main()
 			}
 			else if (c == 'a' || c == 'A')
 			{
-				if (board[o][--oo] == 1)
+				oo--;
+				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
+					print();
+				}
+				else if (board[o][oo] == 2)
+				{
+					board[o][++oo] = 1;
+					oo--;
 					print();
 				}
 				else
@@ -77,9 +91,16 @@ int main()
 			}
 			else if (c == 's' || c == 'S')
 			{
-				if (board[++o][oo] == 1)
+				o++;
+				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
+					print();
+				}
+				else if (board[o][oo] == 2)
+				{
+					board[--o][oo] = 1;
+					o++;
 					print();
 				}
 				else
@@ -87,9 +108,16 @@ int main()
 			}
 			 else if (c == 'w' || c == 'W')
 			{
-				if (board[--o][oo] == 1)
+				o--;
+				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
+					print();
+				}
+				else if (board[o][oo] == 2)
+				{
+					board[++o][oo] = 1;
+					o--;
 					print();
 				}
 				else
