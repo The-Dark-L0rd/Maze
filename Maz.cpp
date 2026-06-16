@@ -67,21 +67,33 @@ int main()
 			}
 			else if (c == 'a' || c == 'A')
 			{
-				oo--;
-				board[o][oo] = 2;
-				print();
+				if (board[o][--oo] == 1)
+				{
+					board[o][oo] = 2;
+					print();
+				}
+				else
+					oo++;
 			}
 			else if (c == 's' || c == 'S')
 			{
-				o++;
-				board[o][oo] = 2;
-				print();
+				if (board[++o][oo] == 1)
+				{
+					board[o][oo] = 2;
+					print();
+				}
+				else
+					o--;
 			}
 			 else if (c == 'w' || c == 'W')
 			{
-				o--;
-				board[o][oo] = 2;
-				print();
+				if (board[--o][oo] == 1)
+				{
+					board[o][oo] = 2;
+					print();
+				}
+				else
+					o++;
 			}
 		}
 	}
