@@ -3,11 +3,12 @@
 #include<algorithm>
 #include<random>
 #include<stack>
+#include<conio.h>
 /////////////////////////////////////////////////////////////////////
 using namespace std;
 int maze_size;
 int number;
-int sw = 1;
+int sw = 1 , o=1 , oo=0;
 vector<vector<int>> board;
 vector<vector<int>> board2;
 vector<vector<int>> visit;
@@ -15,6 +16,21 @@ vector<pair<int, int>>vv;
 ////////////////////////////////////////////////////////////////////
 void dfs(int startI, int startJ);
 void wall();
+void print();
+////////////////////////////////////////////////////////////////////
+string black   = "\x1B[30m";
+string Bblue   = "\x1B[94m";
+string Bgreen  = "\x1B[92m";
+string Bred    = "\x1B[91m";
+string Byellow = "\x1B[93m";
+string WHITE   = "\x1B[37m";
+string BLUE    = "\x1B[34m";
+string GREEN   = "\x1B[32m";
+string RED     = "\x1B[31m";
+string YELLOW  = "\x1B[33m";
+string PUROLE  = "\x1B[35m";
+string CYAN    = "\x1B[36m";
+string END     = "\x1B[0m";
 /// ////////////////////////////////////////////////////////////////
 int main()
 {
@@ -29,13 +45,41 @@ int main()
 	for (int i = 0;i < maze_size;i++)
 		for (int j = 0;j < maze_size;j++)
 			board[i * 2 + 1][j * 2 + 1] = 1;
-
+	board[o][oo] = 2;
+	board[maze_size * 2 - 1][maze_size * 2] = 1;
 	dfs(0, 0);
 	wall();
-	for (int i = 0;i < number;i++){
-		for (int j = 0;j < number;j++)
-			cout<<board[i][j];
-		cout << endl;
+	print();
+	while (1)
+	{
+		if (_kbhit())
+		{
+			char c = _getch();
+			if (c == 'd' || c == 'D')
+				if (board[o][++oo]==1)
+				{
+					board[o][oo] = 2;
+					print();
+				}
+			else if (c == 'a' || c == 'A')
+			{
+				oo--;
+				board[o][oo] = 2;
+				print();
+			}
+			else if (c == 's' || c == 'S')
+			{
+				o++;
+				board[o][oo] = 2;
+				print();
+			}
+			 else if (c == 'w' || c == 'W')
+			{
+				o--;
+				board[o][oo] = 2;
+				print();
+			}
+		}
 	}
 	return 0;
 }
@@ -98,5 +142,22 @@ void wall()
 		r = r * 2 + 1;  c = c * 2 + 1;
 		board[(ii + r) / 2][(jj + c) / 2] = 1;
 		board[r][c] = 1;
+	}
+}
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+void print()
+{
+	system("cls");
+	for (int i = 0;i < number;i++) {
+		for (int j = 0;j < number;j++)
+		{
+			if (board[i][j] == 0)
+				cout << GREEN << char(219) << char(219) << END;
+			else if (board[i][j] == 2)
+				cout << RED << char(219) << char(219) << END;
+			else
+				cout << "  ";
+		}
+		cout << endl;
 	}
 }
