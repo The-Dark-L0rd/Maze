@@ -56,11 +56,15 @@ int main()
 		{
 			char c = _getch();
 			if (c == 'd' || c == 'D')
-				if (board[o][++oo]==1)
+			{ 
+				if (board[o][++oo] == 1)
 				{
 					board[o][oo] = 2;
 					print();
 				}
+				else
+					oo--;
+			}
 			else if (c == 'a' || c == 'A')
 			{
 				oo--;
