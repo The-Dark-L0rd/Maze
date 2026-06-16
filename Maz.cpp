@@ -17,6 +17,7 @@ vector<pair<int, int>>vv;
 void dfs(int startI, int startJ);
 void wall();
 void print();
+bool win();
 ////////////////////////////////////////////////////////////////////
 string black   = "\x1B[30m";
 string Bblue   = "\x1B[94m";
@@ -52,6 +53,7 @@ int main()
 	print();
 	while (1)
 	{
+		if (win())break;
 		if (_kbhit())
 		{
 			char c = _getch();
@@ -125,6 +127,7 @@ int main()
 			}
 		}
 	}
+	cout << GREEN << "\n\t\tYOU WON!!"<<END;
 	return 0;
 }
 ///////////////////////////////////////////////////////////////////////////////
@@ -204,4 +207,11 @@ void print()
 		}
 		cout << endl;
 	}
+}
+///////////////////////////////////////////////////////////////////////////
+bool win()
+{
+	if (board[maze_size*2-1][maze_size*2]==2)
+		return 1;
+	return 0;
 }
