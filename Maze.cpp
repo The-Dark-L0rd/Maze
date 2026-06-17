@@ -17,6 +17,8 @@ vector<pair<int, int>>vv;
 void dfs(int startI, int startJ);
 void wall();
 void print();
+void input();
+void game();
 bool win();
 ////////////////////////////////////////////////////////////////////
 string black   = "\x1B[30m";
@@ -35,98 +37,25 @@ string END     = "\x1B[0m";
 /// ////////////////////////////////////////////////////////////////
 int main()
 {
-	cout << "ENTER MAZE SIZE: ";
-	cin >> maze_size;
+	input();
 
 	number = maze_size * 2 + 1;
 	board = vector<vector<int>>(number, vector<int>(number, 0));
 	board2 = vector<vector<int>>(number, vector<int>(number, 0));
 	visit = vector<vector<int>>(number, vector<int>(number, 0));
-
+	
 	for (int i = 0;i < maze_size;i++)
 		for (int j = 0;j < maze_size;j++)
 			board[i * 2 + 1][j * 2 + 1] = 1;
+
 	board[o][oo] = 2;
 	board[maze_size * 2 - 1][maze_size * 2] = 1;
+
 	dfs(0, 0);
 	wall();
 	print();
-	while (1)
-	{
-		if (win())break;
-		if (_kbhit())
-		{
-			char c = _getch();
-			if (c == 'd' || c == 'D')
-			{ 
-				oo++;
-				if (board[o][oo] == 1)
-				{
-					board[o][oo] = 2;
-					print();
-				}
-				else if (board[o][oo] == 2)
-				{
-					board[o][--oo] = 1;
-					oo++;
-					print();
-				}
-				else
-					oo--;
-			}
-			else if (c == 'a' || c == 'A')
-			{
-				oo--;
-				if (board[o][oo] == 1)
-				{
-					board[o][oo] = 2;
-					print();
-				}
-				else if (board[o][oo] == 2)
-				{
-					board[o][++oo] = 1;
-					oo--;
-					print();
-				}
-				else
-					oo++;
-			}
-			else if (c == 's' || c == 'S')
-			{
-				o++;
-				if (board[o][oo] == 1)
-				{
-					board[o][oo] = 2;
-					print();
-				}
-				else if (board[o][oo] == 2)
-				{
-					board[--o][oo] = 1;
-					o++;
-					print();
-				}
-				else
-					o--;
-			}
-			 else if (c == 'w' || c == 'W')
-			{
-				o--;
-				if (board[o][oo] == 1)
-				{
-					board[o][oo] = 2;
-					print();
-				}
-				else if (board[o][oo] == 2)
-				{
-					board[++o][oo] = 1;
-					o--;
-					print();
-				}
-				else
-					o++;
-			}
-		}
-	}
+	game();
+
 	cout << GREEN << "\n\t\tYOU WON!!"<<END;
 	return 0;
 }
@@ -214,4 +143,97 @@ bool win()
 	if (board[maze_size*2-1][maze_size*2]==2)
 		return 1;
 	return 0;
+}
+////////////////////////////////////////////////////////////////////////////
+void input()
+{
+	cout << "ENTER MAZE SIZE: ";
+	cin >> maze_size;
+	while (cin.fail() || maze_size <= 0)
+	{
+		cin.clear();
+		cin.ignore(10000, '\n');
+		cout << "INVALID. ENTER A POSITIVE NUMBER: ";
+		cin >> maze_size;
+	}
+}
+//////////////////////////////////////////////////////////////////////////////////
+void game()
+{
+	while (1)
+	{
+		if (win())break;
+		if (_kbhit())
+		{
+			char c = _getch();
+			if (c == 'd' || c == 'D')
+			{
+				oo++;
+				if (board[o][oo] == 1)
+				{
+					board[o][oo] = 2;
+					print();
+				}
+				else if (board[o][oo] == 2)
+				{
+					board[o][--oo] = 1;
+					oo++;
+					print();
+				}
+				else
+					oo--;
+			}
+			else if (c == 'a' || c == 'A')
+			{
+				oo--;
+				if (board[o][oo] == 1)
+				{
+					board[o][oo] = 2;
+					print();
+				}
+				else if (board[o][oo] == 2)
+				{
+					board[o][++oo] = 1;
+					oo--;
+					print();
+				}
+				else
+					oo++;
+			}
+			else if (c == 's' || c == 'S')
+			{
+				o++;
+				if (board[o][oo] == 1)
+				{
+					board[o][oo] = 2;
+					print();
+				}
+				else if (board[o][oo] == 2)
+				{
+					board[--o][oo] = 1;
+					o++;
+					print();
+				}
+				else
+					o--;
+			}
+			else if (c == 'w' || c == 'W')
+			{
+				o--;
+				if (board[o][oo] == 1)
+				{
+					board[o][oo] = 2;
+					print();
+				}
+				else if (board[o][oo] == 2)
+				{
+					board[++o][oo] = 1;
+					o--;
+					print();
+				}
+				else
+					o++;
+			}
+		}
+	}
 }
