@@ -24,6 +24,7 @@
     <ProjectGuid>{04aaeaad-ba72-47be-a756-ce7281fbc842}</ProjectGuid>
     <RootNamespace>Maz</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Maz</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">

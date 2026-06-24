@@ -4,6 +4,7 @@
 #include<random>
 #include<stack>
 #include<conio.h>
+#include<queue>
 /////////////////////////////////////////////////////////////////////
 using namespace std;
 int maze_size;
@@ -12,7 +13,7 @@ int sw = 1 , o=1 , oo=0;
 vector<vector<int>> board;
 vector<vector<int>> board2;
 vector<vector<int>> visit;
-vector<pair<int, int>>vv;
+vector<pair<int, int>>vv; /////////
 ////////////////////////////////////////////////////////////////////
 void dfs(int startI, int startJ);
 void wall();
@@ -20,6 +21,8 @@ void print();
 void input();
 void game();
 bool win();
+bool canReachExit(int si, int sj);/////////////////
+void showHelp();////////////////////////////////
 ////////////////////////////////////////////////////////////////////
 string black   = "\x1B[30m";
 string Bblue   = "\x1B[94m";
@@ -33,7 +36,7 @@ string RED     = "\x1B[31m";
 string YELLOW  = "\x1B[33m";
 string PUROLE  = "\x1B[35m";
 string CYAN    = "\x1B[36m";
-string END     = "\x1B[0m";
+string END     = "\x1B[0m" ;
 /// ////////////////////////////////////////////////////////////////
 int main()
 {
@@ -86,10 +89,8 @@ void dfs(int startI, int startJ)
 
 		shuffle(v.begin(), v.end(), rng);
 
-
 		stk.pop();
-		for (auto& p : v)
-			stk.push(p);
+		for (auto& p : v) stk.push(p);
 	}
 }
 ////////////////////////////////////////////////////////////////////////////////
@@ -124,18 +125,21 @@ void wall()
 void print()
 {
 	system("cls");
-	for (int i = 0;i < number;i++) {
-		for (int j = 0;j < number;j++)
-		{
-			if (board[i][j] == 0)
-				cout << GREEN << char(219) << char(219) << END;
-			else if (board[i][j] == 2)
-				cout << RED << char(219) << char(219) << END;
-			else
-				cout << "  ";
+	for (int i = 0; i < number; i++) {
+		for (int j = 0; j < number; j++) {
+			switch (board[i][j]) {
+			case 0: cout << GREEN  << char(219) << char(219) << END; break; 
+			case 1: cout << "  ";                                    break; 
+			case 2: cout << RED    << char(219) << char(219) << END; break; 
+			case 3: cout << Bgreen << char(178) << char(178) << END; break; 
+			case 4: cout << Bred   << char(178) << char(178) << END; break; 
+			case 5: cout << CYAN   << char(178) << char(178) << END; break; 
+			}
 		}
-		cout << endl;
+		cout << "\n";
 	}
+	cout << YELLOW << "\nMOVE: "<< BLUE << "[W A S D]\n"
+		 << YELLOW << "HELP: "  << BLUE << "[SPACE]" << END << "\n";
 }
 ///////////////////////////////////////////////////////////////////////////
 bool win()
@@ -166,6 +170,13 @@ void game()
 		if (_kbhit())
 		{
 			char c = _getch();
+
+			if (c == ' ') 
+			{
+				showHelp();
+				continue;
+			}
+
 			if (c == 'd' || c == 'D')
 			{
 				oo++;
@@ -236,4 +247,116 @@ void game()
 			}
 		}
 	}
+}
+//////////////////////////////////////////////////////////////////////////////////////
+bool canReachExit(int si, int sj)
+{
+	int gi = maze_size * 2 - 1;
+	int gj = maze_size * 2;
+
+	if (si == gi && sj == gj) return true;
+
+	vector<vector<bool>> seen(number, vector<bool>(number, false));
+	queue<pair<int, int>> q;
+	q.push({ si, sj });
+	seen[si][sj] = true;
+
+	const int di[] = { -1, 1,  0, 0 };
+	const int dj[] = { 0, 0, -1, 1 };
+
+	while (!q.empty())
+	{
+		auto [ci, cj] = q.front(); q.pop();
+		if (ci == gi && cj == gj) return true;
+
+		for (int d = 0; d < 4; d++) {
+			int ni = ci + di[d];
+			int nj = cj + dj[d];
+			if (ni < 0 || ni >= number || nj < 0 || nj >= number) continue;
+			if (seen[ni][nj]) continue;
+			if (board[ni][nj] == 0 || board[ni][nj] == 2) continue;
+			seen[ni][nj] = true;
+			q.push({ ni, nj });
+		}
+	}
+	return false;
+}
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+void showHelp()
+{
+	const int di[] = { -1,  1, 0,  0 };
+	const int dj[] = { 0,  0,-1,  1 };
+	const char* lbl[] = { "W | UP ", "S | DOWN ", "A | LEFT ", "D | RIGHT " };
+
+	int ni_arr[4], nj_arr[4];
+	int status[4] = {};
+
+
+	for (int d = 0; d < 4; d++) {
+		ni_arr[d] = o + di[d];
+		nj_arr[d] = oo + dj[d];
+		int ni = ni_arr[d], nj = nj_arr[d];
+
+
+		if (ni < 0 || ni >= number || nj < 0 || nj >= number || board[ni][nj] == 0) {
+			status[d] = 0; continue;
+		}
+
+		if (board[ni][nj] == 2) {
+			status[d] = 3; continue;
+		}
+
+		status[d] = canReachExit(ni, nj) ? 1 : 2;
+	}
+
+
+	vector<pair<int, int>> marked;
+	vector<int>            origVals;
+
+	for (int d = 0; d < 4; d++) {
+		if (status[d] == 0) continue;
+		int ni = ni_arr[d], nj = nj_arr[d];
+		origVals.push_back(board[ni][nj]);
+		marked.push_back({ ni, nj });
+		if (status[d] == 1)      board[ni][nj] = 3;
+		else if (status[d] == 2) board[ni][nj] = 4;
+		else                     board[ni][nj] = 5;
+	}
+
+	system("cls");
+	for (int i = 0; i < number; i++) {
+		for (int j = 0; j < number; j++) {
+			switch (board[i][j]) {
+			case 0: cout << GREEN << char(219) << char(219) << END; break;
+			case 1: cout << "  ";                                   break;
+			case 2: cout << RED   << char(219) << char(219) << END; break;
+			case 3: cout << Bgreen<< char(178) << char(178) << END; break;
+			case 4: cout << Bred  << char(178) << char(178) << END; break;
+			case 5: cout << CYAN  << char(178) << char(178) << END; break;
+			}
+		}
+		cout << "\n";
+	}
+
+	cout << "\n" << YELLOW << "  ========== HELP ==========" << END << "\n";
+	for (int d = 0; d < 4; d++) {
+		cout << "  " << CYAN << lbl[d] << END << ": ";
+		switch (status[d]) {
+		case 0: cout << WHITE << "WALL";            break;
+		case 1: cout << Bgreen << "RIGHT PATH";     break;
+		case 2: cout << Bred << "DEAD END";        break;
+		case 3: cout << CYAN << "UNDO";             break;
+		}
+		cout << END << "\n";
+	}
+	cout << YELLOW << "  ==========================" << END;
+	cout << Byellow << "\n\n  [PRESS ANY KEY TO CONTINIE]\n" << END;
+
+	while (!_kbhit());
+	_getch();
+
+	for (int i = 0; i < (int)marked.size(); i++)
+		board[marked[i].first][marked[i].second] = origVals[i];
+
+	print();
 }
