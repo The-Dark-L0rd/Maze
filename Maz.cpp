@@ -13,7 +13,8 @@ int sw = 1 , o=1 , oo=0;
 vector<vector<int>> board;
 vector<vector<int>> board2;
 vector<vector<int>> visit;
-vector<pair<int, int>>vv; 
+vector<pair<int, int>>vv;
+vector<pair<int, int>> path;
 ////////////////////////////////////////////////////////////////////
 void dfs(int startI, int startJ);
 void wall();
@@ -24,6 +25,8 @@ bool win();
 bool canReachExit(int si, int sj);
 void showHelp();
 void printCreator();
+bool lose();
+void resetToStart();
 ////////////////////////////////////////////////////////////////////
 string black   = "\x1B[30m";
 string Bblue   = "\x1B[94m";
@@ -62,16 +65,20 @@ int main()
 		board[o][oo] = 2;
 		board[maze_size * 2 - 1][maze_size * 2] = 1;
 
+		path.clear();
+		path.push_back({ o, oo });
+
 		dfs(0, 0);
 		wall();
 		print();
+
 		game();
 
 		cout << GREEN << "\n\t\tYOU WON!!"<<END;
 		
 		char choice;
 
-		cout <<RED<< "\n\n\tPlay Again? (Y/N): "<<END;
+		cout <<RED<< "\n\n\t\tPlay Again? (Y/N): "<<END;
 		cin >> choice;
 		system("cls");
 		if (choice != 'Y' && choice != 'y')
@@ -150,7 +157,8 @@ void print()
 			case 2: cout << PUROLE << char(219) << char(219) << END; break; 
 			case 3: cout << Bgreen << char(178) << char(178) << END; break; 
 			case 4: cout << Bred   << char(178) << char(178) << END; break; 
-			case 5: cout << CYAN   << char(178) << char(178) << END; break; 
+			case 5: cout << CYAN   << char(178) << char(178) << END; break;
+			case 6: cout << Bblue  << char(176) << char(176) << END; break;
 			}
 		}
 		cout << "\n";
@@ -184,9 +192,25 @@ void game()
 	while (1)
 	{
 		if (win())break;
+		if (lose())
+		{
+			print();
+
+			cout << RED
+				<< "\n\n\t\tYOU LOST!!"
+				<< END;
+
+			break;
+		}
 		if (_kbhit())
 		{
 			char c = _getch();
+
+			if (c == 'u' || c == 'U')
+			{
+				resetToStart();
+				continue;
+			}
 
 			if (c == ' ')
 			{
@@ -201,7 +225,8 @@ void game()
 				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
-					board[oldo][oldoo] = 1;
+					board[oldo][oldoo] = 6;
+					path.push_back({ o, oo });
 					print();
 				}
 				else
@@ -214,7 +239,8 @@ void game()
 				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
-					board[oldo][oldoo] = 1;
+					board[oldo][oldoo] = 6;
+					path.push_back({ o, oo });
 					print();
 				}
 				else
@@ -227,7 +253,8 @@ void game()
 				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
-					board[oldo][oldoo] = 1;
+					board[oldo][oldoo] = 6;
+					path.push_back({ o, oo });
 					print();
 				}
 				else
@@ -240,7 +267,8 @@ void game()
 				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
-					board[oldo][oldoo] = 1;
+					board[oldo][oldoo] = 6;
+					path.push_back({ o, oo });
 					print();
 				}
 				else
@@ -393,4 +421,49 @@ void printCreator()
 	for (int i = 0;i < 40;i++) cout << char(205);
 
 	cout <<char(188)<< "\n\n\n" << END;
+}
+//////////////////////////////////////////////////////////////////////////////////////////////
+bool lose()
+{
+	int cnt = 0;
+
+	const int di[] = { -1, 1, 0, 0 };
+	const int dj[] = { 0, 0, -1, 1 };
+
+	for (int k = 0; k < 4; k++)
+	{
+		int ni = o + di[k];
+		int nj = oo + dj[k];
+
+		if (ni < 0 || ni >= number ||
+			nj < 0 || nj >= number)
+			continue;
+
+		if (board[ni][nj] == 1)
+			cnt++;
+	}
+
+	return cnt == 0;
+}
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+void resetToStart()
+{
+	for (auto& p : path)
+	{
+		if (board[p.first][p.second] == 6 ||
+			board[p.first][p.second] == 2)
+		{
+			board[p.first][p.second] = 1;
+		}
+	}
+
+	o = 1;
+	oo = 0;
+
+	board[o][oo] = 2;
+
+	path.clear();
+	path.push_back({ o, oo });
+
+	print();
 }
