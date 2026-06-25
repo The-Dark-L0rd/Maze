@@ -41,27 +41,42 @@ string END     = "\x1B[0m" ;
 /// ////////////////////////////////////////////////////////////////
 int main()
 {
-	printCreator();
-	input();
+	while (true)
+	{
+		sw = 1;
+		o = 1;
+		oo = 0;
 
-	number = maze_size * 2 + 1;
-	board = vector<vector<int>>(number, vector<int>(number, 0));
-	board2 = vector<vector<int>>(number, vector<int>(number, 0));
-	visit = vector<vector<int>>(number, vector<int>(number, 0));
+		printCreator();
+		input();
+
+		number = maze_size * 2 + 1;
+		board = vector<vector<int>>(number, vector<int>(number, 0));
+		board2 = vector<vector<int>>(number, vector<int>(number, 0));
+		visit = vector<vector<int>>(number, vector<int>(number, 0));
 	
-	for (int i = 0;i < maze_size;i++)
-		for (int j = 0;j < maze_size;j++)
-			board[i * 2 + 1][j * 2 + 1] = 1;
+		for (int i = 0;i < maze_size;i++)
+			for (int j = 0;j < maze_size;j++)
+				board[i * 2 + 1][j * 2 + 1] = 1;
 
-	board[o][oo] = 2;
-	board[maze_size * 2 - 1][maze_size * 2] = 1;
+		board[o][oo] = 2;
+		board[maze_size * 2 - 1][maze_size * 2] = 1;
 
-	dfs(0, 0);
-	wall();
-	print();
-	game();
+		dfs(0, 0);
+		wall();
+		print();
+		game();
 
-	cout << GREEN << "\n\t\tYOU WON!!"<<END;
+		cout << GREEN << "\n\t\tYOU WON!!"<<END;
+		
+		char choice;
+
+		cout <<RED<< "\n\n\tPlay Again? (Y/N): "<<END;
+		cin >> choice;
+		system("cls");
+		if (choice != 'Y' && choice != 'y')
+			break;
+	}
 	return 0;
 }
 ///////////////////////////////////////////////////////////////////////////////
@@ -365,7 +380,7 @@ void printCreator()
 	cout << "\t\t" << char(186)
 		<< " My STUDENT ID:";
 
-	cout << RED << "  1403020111004\t\t ";
+	cout << RED << "  1403020111026\t\t ";
 
 	cout << GREEN << char(186) << "\n";
 
