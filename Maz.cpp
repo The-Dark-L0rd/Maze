@@ -129,8 +129,8 @@ void print()
 		for (int j = 0; j < number; j++) {
 			switch (board[i][j]) {
 			case 0: cout << GREEN  << char(219) << char(219) << END; break; 
-			case 1: cout << "  ";                                    break; 
-			case 2: cout << RED    << char(219) << char(219) << END; break; 
+			case 1: cout << "  "                                   ; break; 
+			case 2: cout << PUROLE << char(219) << char(219) << END; break; 
 			case 3: cout << Bgreen << char(178) << char(178) << END; break; 
 			case 4: cout << Bred   << char(178) << char(178) << END; break; 
 			case 5: cout << CYAN   << char(178) << char(178) << END; break; 
@@ -171,7 +171,7 @@ void game()
 		{
 			char c = _getch();
 
-			if (c == ' ') 
+			if (c == ' ')
 			{
 				showHelp();
 				continue;
@@ -179,16 +179,12 @@ void game()
 
 			if (c == 'd' || c == 'D')
 			{
+				int oldo = o, oldoo = oo;
 				oo++;
 				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
-					print();
-				}
-				else if (board[o][oo] == 2)
-				{
-					board[o][--oo] = 1;
-					oo++;
+					board[oldo][oldoo] = 1;
 					print();
 				}
 				else
@@ -196,16 +192,12 @@ void game()
 			}
 			else if (c == 'a' || c == 'A')
 			{
+				int oldo = o, oldoo = oo;
 				oo--;
 				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
-					print();
-				}
-				else if (board[o][oo] == 2)
-				{
-					board[o][++oo] = 1;
-					oo--;
+					board[oldo][oldoo] = 1;
 					print();
 				}
 				else
@@ -213,16 +205,12 @@ void game()
 			}
 			else if (c == 's' || c == 'S')
 			{
+				int oldo = o, oldoo = oo;
 				o++;
 				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
-					print();
-				}
-				else if (board[o][oo] == 2)
-				{
-					board[--o][oo] = 1;
-					o++;
+					board[oldo][oldoo] = 1;
 					print();
 				}
 				else
@@ -230,16 +218,12 @@ void game()
 			}
 			else if (c == 'w' || c == 'W')
 			{
+				int oldo = o, oldoo = oo;
 				o--;
 				if (board[o][oo] == 1)
 				{
 					board[o][oo] = 2;
-					print();
-				}
-				else if (board[o][oo] == 2)
-				{
-					board[++o][oo] = 1;
-					o--;
+					board[oldo][oldoo] = 1;
 					print();
 				}
 				else
@@ -286,7 +270,7 @@ void showHelp()
 {
 	const int di[] = { -1,  1, 0,  0 };
 	const int dj[] = { 0,  0,-1,  1 };
-	const char* lbl[] = { "W | UP ", "S | DOWN ", "A | LEFT ", "D | RIGHT " };
+	const char* lbl[] = { "  W | UP    ", "  S | DOWN  ", "  A | LEFT  ", "  D | RIGHT " };
 
 	int ni_arr[4], nj_arr[4];
 	int status[4] = {};
@@ -344,8 +328,7 @@ void showHelp()
 		switch (status[d]) {
 		case 0: cout << WHITE << "WALL";            break;
 		case 1: cout << Bgreen << "RIGHT PATH";     break;
-		case 2: cout << Bred << "DEAD END";        break;
-		case 3: cout << CYAN << "UNDO";             break;
+		case 2: cout << Bred << "DEAD END";         break;
 		}
 		cout << END << "\n";
 	}
