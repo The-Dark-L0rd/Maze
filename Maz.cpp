@@ -13,7 +13,7 @@ int sw = 1 , o=1 , oo=0;
 vector<vector<int>> board;
 vector<vector<int>> board2;
 vector<vector<int>> visit;
-vector<pair<int, int>>vv; /////////
+vector<pair<int, int>>vv; 
 ////////////////////////////////////////////////////////////////////
 void dfs(int startI, int startJ);
 void wall();
@@ -21,8 +21,9 @@ void print();
 void input();
 void game();
 bool win();
-bool canReachExit(int si, int sj);/////////////////
-void showHelp();////////////////////////////////
+bool canReachExit(int si, int sj);
+void showHelp();
+void printCreator();
 ////////////////////////////////////////////////////////////////////
 string black   = "\x1B[30m";
 string Bblue   = "\x1B[94m";
@@ -40,6 +41,7 @@ string END     = "\x1B[0m" ;
 /// ////////////////////////////////////////////////////////////////
 int main()
 {
+	printCreator();
 	input();
 
 	number = maze_size * 2 + 1;
@@ -342,4 +344,38 @@ void showHelp()
 		board[marked[i].first][marked[i].second] = origVals[i];
 
 	print();
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+void printCreator()
+{
+	cout << GREEN << "\t\t"<<char(201);
+	for (int i = 0;i < 40;i++) cout << char(205);
+	cout <<char(187) <<"\n";
+
+	cout << "\t\t" << char(186)<<"\t";
+
+	cout << RED << "    ABOLFAZL KHANGHOLI    ";
+
+	cout << GREEN << "\t "
+		<< char(186) << "\n";
+
+	cout << "\t\t" << char(186)<< "\t\t\t\t\t "
+		<< char(186) << "\n";
+
+	cout << "\t\t" << char(186)
+		<< " My STUDENT ID:";
+
+	cout << RED << "  1403020111004\t\t ";
+
+	cout << GREEN << char(186) << "\n";
+
+	cout << "\t\t" << char(186);
+
+	cout << GREEN << "\t\t\t\t\t "
+		<< char(186) << "\n";
+
+	cout << "\t\t"<<char(200);
+	for (int i = 0;i < 40;i++) cout << char(205);
+
+	cout <<char(188)<< "\n\n\n" << END;
 }
